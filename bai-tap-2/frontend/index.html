@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose Demo</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; }
+        #message { font-weight: bold; color: #d93025; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Frontend (Nginx)</h1>
+        <p>Dữ liệu từ Backend: <span id="message">Đang tải...</span></p>
+    </div>
+
+    <script>
+        // Gọi tới Backend API
+        fetch('http://localhost:5000/api/data')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('message').innerText = data.message;
+                document.getElementById('message').style.color = '#1e8e3e';
+            })
+            .catch(err => {
+                document.getElementById('message').innerText = 'Không thể kết nối Backend!';
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
